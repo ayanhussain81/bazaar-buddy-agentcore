@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EnableModel",
+      "Effect": "Allow",
+      "Action": ["aws-marketplace:Subscribe", "aws-marketplace:Unsubscribe", "aws-marketplace:ViewSubscriptions"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "TestGateway",
+      "Effect": "Allow",
+      "Action": ["bedrock-agentcore:InvokeGateway"],
+      "Resource": ["<GATEWAY_ARN>"]
+    }
+  ]
+}

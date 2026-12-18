@@ -2,6 +2,12 @@
   "Version": "2012-10-17",
   "Statement": [
     {
+      "Sid": "InvokeTools",
+      "Effect": "Allow",
+      "Action": ["lambda:InvokeFunction"],
+      "Resource": ["<LAMBDA_ARN>"]
+    },
+    {
       "Sid": "PolicyEngineConfiguration",
       "Effect": "Allow",
       "Action": ["bedrock-agentcore:GetPolicyEngine"],
