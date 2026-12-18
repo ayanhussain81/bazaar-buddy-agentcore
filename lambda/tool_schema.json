@@ -1,0 +1,17 @@
+[
+  {
+    "name": "lookup_order",
+    "description": "Look up a Karachi Bazaar order by ID (format KB-1234). Returns customer, item, price in PKR and delivery status.",
+    "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string", "description": "Order ID, e.g. KB-1001"}}, "required": ["order_id"]}
+  },
+  {
+    "name": "check_refund_policy",
+    "description": "Check whether an order can be returned or refunded under store policy, and how much would be refunded.",
+    "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string", "description": "Order ID, e.g. KB-1004"}}, "required": ["order_id"]}
+  },
+  {
+    "name": "create_support_ticket",
+    "description": "Escalate to a human support agent. Use when the customer is unhappy, asks for a human, or the issue cannot be solved with the other tools.",
+    "inputSchema": {"type": "object", "properties": {"order_id": {"type": "string"}, "summary": {"type": "string", "description": "One-line summary of the problem"}, "priority": {"type": "string", "enum": ["normal", "high"]}}, "required": ["order_id", "summary"]}
+  }
+]
